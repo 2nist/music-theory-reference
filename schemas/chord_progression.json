@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chord Progression Schema",
+  "description": "Schema for representing musical chord progressions with complexity scoring and pattern recognition",
+  "type": "object",
+  "required": ["id", "chords", "chord_count", "complexity", "patterns"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Unique progression identifier",
+      "minimum": 1
+    },
+    "chords": {
+      "type": "array",
+      "description": "Array of chord symbols in sequence",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-G][b#]?(m|maj|dim|aug|sus2|sus4|add9|5|7|maj7|m7|dim7|m7b5)?(/[A-G][b#]?)?$"
+      },
+      "minItems": 1,
+      "examples": [
+        ["C", "F", "G", "C"],
+        ["Am", "F", "C", "G"],
+        ["Dm7", "G7", "Cmaj7"]
+      ]
+    },
+    "chord_count": {
+      "type": "integer",
+      "description": "Number of chords in the progression",
+      "minimum": 1
+    },
+    "complexity": {
+      "type": "integer",
+      "description": "Harmonic complexity score (1=simple diatonic, 10=advanced harmony)",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "patterns": {
+      "type": "array",
+      "description": "Musical pattern descriptions and tags",
+      "items": {
+        "type": "string"
+      },
+      "examples": [
+        ["Returns to root", "I-IV-V-I progression"],
+        ["vi-IV-I-V progression", "Very common pop"],
+        ["Circle of fifths", "Contains 7th chord"]
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": 1,
+      "chords": ["C", "F", "G", "C"],
+      "chord_count": 4,
+      "complexity": 3,
+      "patterns": ["Returns to root", "I-IV-V-I progression"]
+    },
+    {
+      "id": 2,
+      "chords": ["Am", "F", "C", "G"],
+      "chord_count": 4,
+      "complexity": 4,
+      "patterns": ["vi-IV-I-V progression", "Very common pop"]
+    }
+  ]
+}

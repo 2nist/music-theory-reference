@@ -1,0 +1,46 @@
+{
+  "routing_decisions": [
+    {
+      "timestamp": 1765588088,
+      "source_port_id": "APC64",
+      "dest_port_ids": ["Ableton Live", "Max/MSP"],
+      "rationale": "Primary performance controller for Live + Max devices"
+    },
+    {
+      "timestamp": 1765588115,
+      "source_port_id": "Behringer_Crave",
+      "dest_port_ids": ["REAPER Track 1"],
+      "rationale": "Dedicated analog synth routing for recording"
+    },
+    {
+      "timestamp": 1765640254,
+      "source_port_id": "Virtual_MIDI_Bus_1",
+      "dest_port_ids": ["REAPER Track 2", "Max/MSP"],
+      "rationale": "Cross-application MIDI transport"
+    }
+  ],
+  "hardware_configs": {
+    "APC64": {
+      "manufacturer": "Akai",
+      "type": "grid_controller",
+      "pads": 64,
+      "knobs": 8,
+      "faders": 8,
+      "protocol": "See protocols/APC64_PROTOCOL.md"
+    },
+    "Behringer_Crave": {
+      "manufacturer": "Behringer",
+      "type": "analog_synth",
+      "midi_channels": [1],
+      "voice_count": 1,
+      "note_range": "C0-C8"
+    }
+  },
+  "performance_metrics": {
+    "cpu_usage": 45.2,
+    "active_fx": 23,
+    "midi_devices": 3,
+    "sample_rate": 44100,
+    "buffer_size": 512
+  }
+}

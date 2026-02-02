@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Song Structure Schema",
+  "description": "Complete song metadata including key, tempo, form, and chord progressions",
+  "type": "object",
+  "required": ["title", "artist", "key", "tempo", "time_signature", "chord_progression"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Song title"
+    },
+    "artist": {
+      "type": "string",
+      "description": "Artist or composer name"
+    },
+    "key": {
+      "type": "string",
+      "description": "Tonal center (e.g., 'C', 'F#m', 'Bb')",
+      "pattern": "^[A-G][b#]?(m|min|major)?$",
+      "examples": ["C", "Am", "F#m", "Bb", "E"]
+    },
+    "tempo": {
+      "type": "integer",
+      "description": "Beats per minute (BPM)",
+      "minimum": 40,
+      "maximum": 240
+    },
+    "time_signature": {
+      "type": "string",
+      "description": "Meter (e.g., '4/4', '3/4', '6/8')",
+      "pattern": "^\\d+/\\d+$",
+      "examples": ["4/4", "3/4", "6/8", "7/8", "5/4"]
+    },
+    "chord_progression": {
+      "type": "array",
+      "description": "Complete chord sequence for the song",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "structure": {
+      "type": "object",
+      "description": "Song form breakdown by section",
+      "patternProperties": {
+        "^(intro|verse|prechorus|chorus|bridge|interlude|solo|outro)$": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "examples": [
+        {
+          "intro": ["C", "Am"],
+          "verse": ["C", "F", "G", "C"],
+          "chorus": ["Am", "F", "C", "G"],
+          "bridge": ["Dm", "G", "C", "Am"],
+          "outro": ["F", "G", "C"]
+        }
+      ]
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Total song length in seconds",
+      "minimum": 1
+    }
+  },
+  "examples": [
+    {
+      "title": "Test Song",
+      "artist": "Test Artist",
+      "key": "C",
+      "tempo": 120,
+      "time_signature": "4/4",
+      "chord_progression": ["C", "F", "G", "C", "Am", "F", "C", "G"],
+      "structure": {
+        "verse": ["C", "F", "G", "C"],
+        "chorus": ["Am", "F", "C", "G"]
+      },
+      "duration": 60
+    }
+  ]
+}

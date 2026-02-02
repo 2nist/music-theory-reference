@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dataset Browse Schema",
+  "description": "Pagination and filtering schema for browsing chord progression datasets",
+  "type": "object",
+  "required": ["progressions", "page", "items_per_page", "total_items", "total_pages", "has_next", "has_previous"],
+  "properties": {
+    "progressions": {
+      "type": "array",
+      "description": "Array of chord progression objects for current page",
+      "items": {
+        "type": "object",
+        "required": ["id", "chords", "chord_count", "complexity", "patterns"],
+        "properties": {
+          "id": {"type": "integer"},
+          "chords": {"type": "array", "items": {"type": "string"}},
+          "chord_count": {"type": "integer"},
+          "complexity": {"type": "integer", "minimum": 1, "maximum": 10},
+          "patterns": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "page": {
+      "type": "integer",
+      "description": "Current page number (1-indexed)",
+      "minimum": 1
+    },
+    "items_per_page": {
+      "type": "integer",
+      "description": "Number of progressions per page",
+      "minimum": 1,
+      "default": 10
+    },
+    "total_items": {
+      "type": "integer",
+      "description": "Total number of progressions in dataset",
+      "minimum": 0
+    },
+    "total_pages": {
+      "type": "integer",
+      "description": "Total number of pages available",
+      "minimum": 0
+    },
+    "has_next": {
+      "type": "boolean",
+      "description": "True if page + 1 exists"
+    },
+    "has_previous": {
+      "type": "boolean",
+      "description": "True if page > 1"
+    },
+    "filter": {
+      "type": "object",
+      "description": "Optional filtering criteria",
+      "properties": {
+        "min_complexity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_complexity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_patterns": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Progressions must contain all of these patterns"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "progressions": [
+        {
+          "id": 1,
+          "chords": ["C", "Am", "Dm", "G"],
+          "chord_count": 4,
+          "complexity": 5,
+          "patterns": ["I-vi-ii-V progression", "Circle of fifths"]
+        }
+      ],
+      "page": 1,
+      "items_per_page": 10,
+      "total_items": 1257279,
+      "total_pages": 125728,
+      "has_next": true,
+      "has_previous": false,
+      "filter": {
+        "min_complexity": 3,
+        "max_complexity": 7,
+        "min_length": 4,
+        "max_length": 8
+      }
+    }
+  ]
+}
